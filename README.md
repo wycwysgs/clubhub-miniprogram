@@ -138,12 +138,16 @@
 
 ## 七、开发自检脚本（可选）
 
-`Desktop\club-mini-dev\_dev\` 里是写这个项目时用的检查脚本，不在小程序项目目录内：
+开发过程中配套了几个自检脚本，用来在提交前拦截低级错误。它们属于开发辅助工具，
+**不参与小程序运行，也没有随本仓库上传**，列在这里仅供复现思路：
 
 ```bash
 node _dev/check.js        # 文件完整性、JSON/JS 语法、WXML 标签闭合、@import 路径
 node _dev/bindings.js     # WXML 里用到的数据和事件，在页面 JS 里是否都存在
 node _dev/classes.js      # WXML 里用到的 class 是否都有 CSS 定义
 node _dev/store.test.js   # 数据层 76 条业务流程断言
-node _dev/preview.js      # 把页面渲染成 HTML 预览（配合 _dev/shoot.py 截图）
+node _dev/preview.js      # 把页面渲染成 HTML 预览（配合 shoot.py 截图）
 ```
+
+这些脚本在本项目里实际拦下过几类问题：漏定义 `.wrap` 导致卡片贴边、社长排序被
+`0 || 9` 判成最低优先级、WXML 里 `{{}}%` 触发编译器 CSS 误报。
